@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>🍁🍀🍃🍁​ AI Assistant 🙄</h1>
+        <p class="subtitle">Ask questions and summarize emails easily and Image generation😉</p>
+
+        <div class="card">
+            <h2>Generate Image</h2>
+
+            <form id="genimagform">
+                <input id="input-1" type="text" placeholder="Describe the image you want to generate..." name="prompt">
+                <button id="btn1" type="submit">Generate</button>
+            </form>
+            <p id="image-loading" style="display: none;">Loading...</p>
+            <div id="answer" class="answer-box">
+
+            </div>
+        </div>
+
+
+        <p class="footer">Made with ❤️ by mania_raju</p>
+
+    </div>
+    <script>
+        document.getElementById('genimagform').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const loading = document.getElementById('image-loading');
+            const answer = document.getElementById('answer');
+
+            loading.style.display = 'block';
+            answer.innerHTML = "";
+
+            const response = await fetch("/image", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            loading.style.display = 'none';
+
+            if (data.image) {
+                answer.innerHTML = `<img src="data:image/png;base64,${data.image}" alt="Generated Image" style="max-width: 100%; border-radius: 10px;">`;
+            } else {
+                answer.textContent = "Failed to generate image. Please try again.";
+            }
+        }); 
+    </script>
+</body>
+
+</html>

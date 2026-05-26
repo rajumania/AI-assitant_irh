@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>AI Assistant</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🍁🍀🍃🍁​ AI Assistant </h1>
+        <p class="subtitle">Ask questions and summarize emails easily and 😉</p>
+
+        <div class="card">
+            <h2>Ask Anything</h2>
+
+            <form id="askform">
+                <input id="input-1" type="text" placeholder="Type your question..." name="question">
+                <button id="btn1" type="submit">Ask</button>
+                <button id="btn1" type="submit"><a href="/image"
+                        style="text-decoration: none; color: white;">IMg->page</a></button>
+            </form>
+            <p id="summary-loading" style="display: none;">Loading...</p>
+            <div id="answer" class="answer-box">
+
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🍁 Email Summarizer</h2>
+
+            <form id="emailform">
+                <textarea id="input-2" placeholder="Paste your email here..." name="emailsummarize"></textarea>
+                <button id="btn2" type="submit">Summarize</button>
+            </form>
+            <p id="email-loading" style="display: none;">Loading...</p>
+            <div id="emailanswer" class="answer-box">
+
+            </div>
+        </div>
+        <p class="footer">Made with ❤️ by mania_raju</p>
+
+    </div>
+    <script>
+        document.getElementById('askform').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const loading = document.getElementById('summary-loading');
+            const answer = document.getElementById('answer');
+
+            loading.style.display = 'block';
+            answer.innerHTML = "";
+
+            const response = await fetch("/ask", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            loading.style.display = 'none';
+            answer.innerHTML = data.answer;
+        });
+
+        document.getElementById('emailform').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const loading = document.getElementById('email-loading');
+            const answer = document.getElementById('emailanswer');
+
+            loading.style.display = 'block';
+            answer.innerHTML = "";
+
+            const response = await fetch("/summarize", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            loading.style.display = 'none';
+            answer.innerHTML = data.summary;
+        });
+    </script>
+
+</body>
+
+
+</html>

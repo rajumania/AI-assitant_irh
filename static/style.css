@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.answer-box {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f4f6ff;
+    border-left: 5px solid #667eea;
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.7;
+    color: #222;
+}
+
+.container {
+    width: 900px;
+    min-height: 90vh;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    font-size: 42px;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #f5f5f5;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+    color: #4b5cff;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 2px solid #dcdfff;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    outline: none;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+input {
+    height: 48px;
+}
+
+textarea {
+    height: 120px;
+    resize: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #4b5cff;
+    box-shadow: 0 0 8px rgba(75, 92, 255, 0.3);
+}
+
+button {
+    width: 160px;
+    height: 45px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #667eea, #9a6ac9);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+#answer,
+#emailanswer {
+    margin-top: 15px;
+    color: #333;
+    font-weight: bold;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #f5f5f5;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0f0c0c;
+}
